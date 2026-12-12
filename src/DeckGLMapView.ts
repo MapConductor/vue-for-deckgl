@@ -174,6 +174,12 @@ export const DeckGLMapView = defineComponent({
         const ctrl = rawController as DeckGLMapViewController;
         typedController.value = ctrl;
         mapViewStateInternal(state).setController(ctrl);
+        // A design change re-creates the map (designId is watched below), as the
+        // React view's effect does when it re-renders with a new design id.
+        mapViewStateInternal(state).setMapDesignTypeChangeListener(() => {
+          designId.value = state.mapDesignType.id;
+          cameraTick.value++;
+        });
         mapViewStateInternal(state).setCameraPositionChangeListener(() => {
           cameraTick.value++;
         });
@@ -257,6 +263,7 @@ export const DeckGLMapView = defineComponent({
 
       return () => {
         cancelled = true;
+        mapViewStateInternal(state).setMapDesignTypeChangeListener(null);
         mapViewStateInternal(state).setCameraPositionChangeListener(null);
         mapViewStateInternal(state).setController(null);
         typedController.value = null;
