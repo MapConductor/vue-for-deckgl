@@ -32,6 +32,7 @@ import {
   usePolylineTilingOptions,
   useCircleTilingOptions,
   useMarkerRenderingSupport,
+  stackInfoBubbles,
 } from '@mapconductor/js-sdk-vue/internal';
 import {
   MarkerTilingOptions,
@@ -302,7 +303,7 @@ export const DeckGLMapView = defineComponent({
                 ])
               : null,
             bubbleEntries.value.length > 0 && typed
-              ? h('div', { style: bubbleLayer }, bubbleEntries.value.map((entry) => {
+              ? h('div', { style: bubbleLayer }, stackInfoBubbles(bubbleEntries.value, state.cameraPosition).map((entry) => {
                   const icon = entry.icon;
                   return h(
                     InfoBubbleOverlay,
